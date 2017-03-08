@@ -26,3 +26,9 @@ _No release versions available yet._
 
 ### v0.1.0
 * Initial pre-release
+  * Support for fetching Facebook users, photos, and videos
+  * Support for Facebook OAuth flow
+  * Support for Facebook photo and video uploads
+  * Support for fetching Twitter users
+  * Support for Twitter OAuth flow
+  * Basic authentication on all endpoints
