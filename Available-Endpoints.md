@@ -1,0 +1,134 @@
+There are multiple endpoints available for each 3rd party platform that has been implemented.
+Most endpoints require user authentication, but some, such as OAuth URL provider methods, can be reached with application-level authentication only. All endpoints require application-level authentication.
+
+# Platforms
+- [Facebook](#facebook)
+- [Twitter](#twitter)
+
+## Facebook
+
+- `/facebook/users`
+
+  Returns Facebook user information for the specified user registered in Thunder.
+
+  **Query Parameters**
+
+    - `email` The email of the user to retrieve Facebook information for.
+
+  **Header Parameters**
+
+    - `password` The (hashed) password of the user for authentication purposes.
+
+  **HTTPie Example:**
+
+  `http -a {application}:{secret} GET localhost:9000/facebook/users?email={email} password:{password}`
+
+***
+- `/facebook/photos`
+
+  Returns a list of `FacebookPhoto` objects that contain information about the photos the specified user has contained on Facebook.
+
+  **Query Parameters**
+
+    - `email` The email of the user to retrieve Facebook information for.
+
+  **Header Parameters**
+
+    - `password` The (hashed) password of the user for authentication purposes.
+
+  **HTTPie Example:**
+
+  `http -a {application}:{secret} GET localhost:9000/facebook/photos?email={email} password:{password}`
+
+***
+- `/facebook/videos`
+
+  Returns a list of `FacebookVideo` objects that contain information about the videos the specified user has contained on Facebook.
+
+  **Query Parameters**
+
+    - `email` The email of the user to retrieve Facebook information for.
+
+  **Header Parameters**
+
+    - `password` The (hashed) password of the user for authentication purposes.
+
+  **HTTPie Example:**
+
+  `http -a {application}:{secret} GET localhost:9000/facebook/videos?email={email} password:{password}`
+
+***
+- `/facebook/extendedToken`
+
+  Updates a specified user's Facebook access token and secret through Thunder. Returns the updated token as a String.
+
+  **Query Parameters**
+
+    - `email` The email of the user to retrieve Facebook information for.
+
+  **Header Parameters**
+
+    - `password` The (hashed) password of the user for authentication purposes.
+
+  **HTTPie Example:**
+
+  `http -a {application}:{secret} GET localhost:9000/facebook/extendedToken?email={email} password:{password}`
+
+***
+- `/facebook/oauthUrl`
+
+  Returns a URL that can be used to authenticate a new user's Facebook account.
+
+  **HTTPie Example:**
+
+  `http -a {application}:{secret} GET localhost:9000/facebook/oauthUrl`
+
+***
+- `/facebook/publish`
+
+  Publishes content (either a photo or a video) to the specified user's Facebook account.
+
+  **Query Parameters**
+
+    - `email` The email of the user to retrieve Facebook information for.
+    - `type` The type of the media to publish. Either `photo` or `video`.
+
+  **Header Parameters**
+
+    - `password` The (hashed) password of the user for authentication purposes.
+
+  **Form Data**
+
+    - `file` The path to the file that is to be uploaded.
+    - `message` The message (caption) to post along with the media.
+    - `title` The title of the media to be posted.
+
+  **HTTPie Example:**
+
+  `http -a {application}:{secret} -f POST "localhost:9000/facebook/publish?email={email}&type={type}" file@path/to/file message="Some Message" title="Some Title" password:{password}`
+
+## Twitter
+- `/twitter/users`
+
+  Returns Twitter user information for the specified user registered in Thunder.
+
+  **Query Parameters**
+
+    - `email` The email of the user to retrieve Facebook information for.
+
+  **Header Parameters**
+
+    - `password` The (hashed) password of the user for authentication purposes.
+
+  **HTTPie Example:**
+
+  `http -a {application}:{secret} GET localhost:9000/twitter/users?email={email} password:{password}`
+
+***
+- `/twitter/oauthUrl`
+
+  Returns a URL that can be used to authenticate a new user's Twitter account.
+
+  **HTTPie Example:**
+
+  `http -a {application}:{secret} GET localhost:9000/twitter/oauthUrl`
