@@ -1,1 +1,0 @@
-![Architecture](http://imgur.com/a/MGKXZ)
