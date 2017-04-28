@@ -2,7 +2,8 @@
 
 ### v1.0.0
 
-_No changes made yet._
+* Added support for Dropbox
+  * OAuth URL endpoint
 
 ## Release
 
