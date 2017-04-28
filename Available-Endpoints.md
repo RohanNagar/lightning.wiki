@@ -2,8 +2,19 @@ There are multiple endpoints available for each 3rd party platform that has been
 Most endpoints require user authentication, but some, such as OAuth URL provider methods, can be reached with application-level authentication only. All endpoints require application-level authentication.
 
 # Platforms
+- [Dropbox](#dropbox)
 - [Facebook](#facebook)
 - [Twitter](#twitter)
+
+## Dropbox
+
+- `/dropbox/oauthUrl`
+
+  Returns a URL that can be used to authenticate a new user's Dropbox account.
+
+  **HTTPie Example:**
+
+  `http -a {application}:{secret} GET localhost:9000/dropbox/oauthUrl`
 
 ## Facebook
 
