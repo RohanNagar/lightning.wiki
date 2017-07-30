@@ -97,12 +97,13 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 ***
 - `/facebook/publish`
 
-  Publishes content (either a photo or a video) to the specified user's Facebook account.
+  Publishes content to the specified user's Facebook account.
 
   **Query Parameters**
 
     - `email` The email of the user to retrieve Facebook information for.
-    - `type` The type of the media to publish. Either `photo` or `video`.
+    - `type` The type of the media to publish. Either `text`, `photo`, or `video`.
+    - `message` The text message to post. This is included as a caption when publishing a photo or video.
 
   **Header Parameters**
 
@@ -110,13 +111,12 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   **Form Data**
 
-    - `file` The path to the file that is to be uploaded.
-    - `message` The message (caption) to post along with the media.
+    - `file` The path to the file that is to be uploaded. If posting only text, this field must be populated with an empty string.
     - `title` The title of the media to be posted.
 
   **HTTPie Example:**
 
-  `http -a {application}:{secret} -f POST "localhost:9000/facebook/publish?email={email}&type={type}" file@path/to/file message="Some Message" title="Some Title" password:{password}`
+  `http -a {application}:{secret} -f POST "localhost:9000/facebook/publish?email={email}&type={type}&message={message}" file@path/to/file title="Some Title" password:{password}`
 
 ## Twitter
 - `/twitter/users`
