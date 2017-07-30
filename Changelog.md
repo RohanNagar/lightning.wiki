@@ -4,6 +4,7 @@
 
 * Added support for Dropbox
   * OAuth URL endpoint
+* Added support for publishing text to Facebook
 
 ## Release
 
