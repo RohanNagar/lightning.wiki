@@ -111,7 +111,7 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   **Form Data**
 
-    - `file` The path to the file that is to be uploaded. If posting only text, this field must be populated with an empty string.
+    - `file` The path to the file that is to be uploaded. If posting only text, this field **must** be populated with an empty string.
     - `title` The title of the media to be posted.
 
   **HTTPie Example:**
