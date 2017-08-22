@@ -5,6 +5,7 @@
 * Added support for Dropbox
   * OAuth URL endpoint
 * Added support for publishing text to Facebook
+* Added support for publishing text or media to Titter
 
 ## Release
 
