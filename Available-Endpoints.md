@@ -101,7 +101,7 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   **Query Parameters**
 
-    - `email` The email of the user to retrieve Facebook information for.
+    - `email` The email of the user to publish to Facebook for.
     - `type` The type of the media to publish. Either `text`, `photo`, or `video`.
     - `message` The text message to post. This is included as a caption when publishing a photo or video.
 
@@ -143,3 +143,26 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
   **HTTPie Example:**
 
   `http -a {application}:{secret} GET localhost:9000/twitter/oauthUrl`
+
+***
+- `/twitter/publish`
+
+  Publishes content to the specified user's Twitter timeline.
+
+  **Query Parameters**
+
+    - `email` The email of the user to publish Twitter for.
+    - `type` The type of the media to publish. Either `text`, `photo`, or `video`.
+    - `message` The text message to post. This is included as a caption when publishing a photo or video.
+
+  **Header Parameters**
+
+    - `password` The (hashed) password of the user for authentication purposes.
+
+  **Form Data**
+
+    - `file` The path to the file that is to be uploaded. If posting only text, this field **must** be populated with an empty string.
+
+  **HTTPie Example:**
+
+  `http -a {application}:{secret} -f POST "localhost:9000/twitter/publish?email={email}&type={type}&message={message}" file@path/to/file password:{password}`
