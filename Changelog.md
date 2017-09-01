@@ -2,10 +2,9 @@
 
 ### v1.0.0
 
-* Added support for Dropbox
-  * OAuth URL endpoint
 * Added support for publishing text to Facebook
-* Added support for publishing text or media to Titter
+* Added support for publishing text or media to Twitter
+* Improved Logging
 
 ## Release
 
