@@ -2,22 +2,20 @@ There are multiple endpoints available for each 3rd party platform that has been
 Most endpoints require user authentication, but some, such as OAuth URL provider methods, can be reached with application-level authentication only. All endpoints require application-level authentication.
 
 # Platforms
-- [Dropbox](#dropbox)
 - [Facebook](#facebook)
+  - [/users](#/facebook/users)
+  - [/photos](#/facebook/photos)
+  - [/videos](#/facebook/videos)
+  - [/extendedToken](#/facebook/extendedToken)
+  - [/oauthUrl](#/facebook/oauthUrl)
+  - [/publish](#/facebook/publish)
 - [Twitter](#twitter)
-
-## Dropbox
-
-- `/dropbox/oauthUrl`
-
-  Returns a URL that can be used to authenticate a new user's Dropbox account.
-
-  **HTTPie Example:**
-
-  `http -a {application}:{secret} GET localhost:9000/dropbox/oauthUrl`
+  - [/users](#/twitter/users)
+  - [/oauthUrl](#/twitter/oauthUrl)
+  - [/publish](#/twitter/publish)
 
 ## Facebook
-
+<a name="/facebook/users"></a>
 - `/facebook/users`
 
   Returns Facebook user information for the specified user registered in Thunder.
@@ -34,7 +32,9 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   `http -a {application}:{secret} GET localhost:9000/facebook/users?email={email} password:{password}`
 
+[Back to Top](#platforms)
 ***
+<a name="/facebook/photos"></a>
 - `/facebook/photos`
 
   Returns a list of `FacebookPhoto` objects that contain information about the photos the specified user has contained on Facebook.
@@ -51,7 +51,9 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   `http -a {application}:{secret} GET localhost:9000/facebook/photos?email={email} password:{password}`
 
+[Back to Top](#platforms)
 ***
+<a name="/facebook/videos"></a>
 - `/facebook/videos`
 
   Returns a list of `FacebookVideo` objects that contain information about the videos the specified user has contained on Facebook.
@@ -68,7 +70,9 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   `http -a {application}:{secret} GET localhost:9000/facebook/videos?email={email} password:{password}`
 
+[Back to Top](#platforms)
 ***
+<a name="/facebook/extendedToken"></a>
 - `/facebook/extendedToken`
 
   Updates a specified user's Facebook access token and secret through Thunder. Returns the updated token as a String.
@@ -85,7 +89,9 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   `http -a {application}:{secret} GET localhost:9000/facebook/extendedToken?email={email} password:{password}`
 
+[Back to Top](#platforms)
 ***
+<a name="/facebook/oauthUrl"></a>
 - `/facebook/oauthUrl`
 
   Returns a URL that can be used to authenticate a new user's Facebook account.
@@ -94,7 +100,9 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   `http -a {application}:{secret} GET localhost:9000/facebook/oauthUrl`
 
+[Back to Top](#platforms)
 ***
+<a name="/facebook/publish"></a>
 - `/facebook/publish`
 
   Publishes content to the specified user's Facebook account.
@@ -118,7 +126,10 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   `http -a {application}:{secret} -f POST "localhost:9000/facebook/publish?email={email}&type={type}&message={message}" file@path/to/file title="Some Title" password:{password}`
 
+[Back to Top](#platforms)
+
 ## Twitter
+<a name="/twitter/users"></a>
 - `/twitter/users`
 
   Returns Twitter user information for the specified user registered in Thunder.
@@ -135,7 +146,9 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   `http -a {application}:{secret} GET localhost:9000/twitter/users?email={email} password:{password}`
 
+[Back to Top](#platforms)
 ***
+<a name="/twitter/oauthUrl"></a>
 - `/twitter/oauthUrl`
 
   Returns a URL that can be used to authenticate a new user's Twitter account.
@@ -144,7 +157,9 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   `http -a {application}:{secret} GET localhost:9000/twitter/oauthUrl`
 
+[Back to Top](#platforms)
 ***
+<a name="/twitter/publish"></a>
 - `/twitter/publish`
 
   Publishes content to the specified user's Twitter timeline.
@@ -166,3 +181,5 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
   **HTTPie Example:**
 
   `http -a {application}:{secret} -f POST "localhost:9000/twitter/publish?email={email}&type={type}&message={message}" file@path/to/file password:{password}`
+
+[Back to Top](#platforms)
