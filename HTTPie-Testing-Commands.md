@@ -15,7 +15,7 @@ In addition to testing the endpoints with the `tester.py` script, you can run th
   `http -a {application}:{secret} GET localhost:9000/facebook/extendedToken?email={email} password:{password}`
 - GET `/oauthUrl`
 
-  `http -a {application}:{secret} GET localhost:9000/facebook/oauthUrl`
+  `http -a {application}:{secret} GET localhost:9000/facebook/oauthUrl?redirect={redirect}`
 - POST `/publish`
 
   `http -a {application}:{secret} -f POST "localhost:9000/facebook/publish?email={email}&type={type}&message={message}" file@path/to/file title="Some Title" password:{password}`
