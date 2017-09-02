@@ -96,9 +96,13 @@ Most endpoints require user authentication, but some, such as OAuth URL provider
 
   Returns a URL that can be used to authenticate a new user's Facebook account.
 
+  **Query Parameters**
+
+    - `redirect` The URL to redirect to after a user authenticates with the OAuth URL.
+
   **HTTPie Example:**
 
-  `http -a {application}:{secret} GET localhost:9000/facebook/oauthUrl`
+  `http -a {application}:{secret} GET localhost:9000/facebook/oauthUrl?redirect={redirect}`
 
 [Back to Top](#platforms)
 ***
