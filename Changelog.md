@@ -5,6 +5,8 @@
 * Added support for publishing text to Facebook
 * Added support for publishing text or media to Twitter
 * Improved Logging
+* Upgraded RestFB to 1.45.0
+* Upgraded Facebook Graph API Version to 2.10
 
 ## Release
 
