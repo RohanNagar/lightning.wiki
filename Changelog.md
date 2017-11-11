@@ -2,18 +2,25 @@
 
 ### v1.0.0
 
-* Added support for publishing text to Facebook
-* Added support for publishing text or media to Twitter
-* Improved Logging
-* Upgraded Thunder to 1.0.0
-* Upgraded RestFB to 1.45.0
-* Upgraded Facebook Graph API Version to 2.10
+_No changes yet._
 
 ## Release
 
 _No release versions available yet._
 
 ## Pre-Release
+
+### v0.3.0
+* Added support for publishing text to Facebook
+* Added support for publishing text or media to Twitter
+* Added support for Twitter OAuth Flow with `/twitter/oauthUrl` and `/twitter/accessToken`
+* Added support for custom redirect URL for Facebook and Twitter `/oauthUrl`
+* Changed `/*/oauthUrl` to return JSON instead of a String
+* Improved logging
+* Improved exception handling, particularly from Facebook
+* Upgraded Thunder to 1.0.0
+* Upgraded RestFB to 1.45.0
+* Upgraded Facebook Graph API Version to 2.10
 
 ### v0.2.0
 * Log information and requests are now logged in files instead of to the console
