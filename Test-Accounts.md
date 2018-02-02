@@ -8,7 +8,11 @@ Email: pilottestuser1@gmail.com
 
 ## Facebook
 
-Creation in Progress
+Name: John Johnson
+
+Email: pilottestuser1@gmail.com
+
+[Link to Profile](https://www.facebook.com/profile.php?id=100024210857468)
 
 ## Twitter
 
